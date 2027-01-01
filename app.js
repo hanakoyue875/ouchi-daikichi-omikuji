@@ -74,7 +74,7 @@
   }
 
   function render(d) {
-    $("resultCard").src = "images/cards/" + months[d.id] + ".webp?v=5";
+    $("resultCard").src = "images/cards/" + months[d.id] + ".webp?v=6";
     $("resultCard").alt = d.title + "の花札";
     $("resultTitle").textContent = "✨ " + d.title;
     $("resultMessage").textContent = d.message;
@@ -117,7 +117,7 @@
       var face = new Image();
       face.alt = "";
       face.fetchPriority = "low";
-      face.src = "images/fan/" + month + ".webp?v=5";
+      face.src = "images/fan/" + month + ".webp?v=6";
       slot.appendChild(face);
       wheel.appendChild(slot);
       face.decode().then(function () { slot.classList.add("ready"); }).catch(function () {});
