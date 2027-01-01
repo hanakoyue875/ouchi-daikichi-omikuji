@@ -74,7 +74,7 @@
   }
 
   function render(d) {
-    $("resultCard").src = "images/cards/" + months[d.id] + ".webp?v=6";
+    $("resultCard").src = "images/cards/" + months[d.id] + ".webp?v=7";
     $("resultCard").alt = d.title + "の花札";
     $("resultTitle").textContent = "✨ " + d.title;
     $("resultMessage").textContent = d.message;
@@ -96,10 +96,6 @@
     $("resultItem").textContent = d.item;
     $("resultColor").textContent = d.color;
     $("resultSwatch").style.background = d.swatch;
-    var n = loadHistory().seen.length;
-    $("count").textContent = n >= DATA.length
-      ? "12種類の大吉をぜんぶ引きました🎉 ここからはもう一巡！"
-      : "これまでに引いた大吉：" + n + " / " + DATA.length + " 種類";
     $("toast").textContent = "";
   }
 
@@ -117,7 +113,7 @@
       var face = new Image();
       face.alt = "";
       face.fetchPriority = "low";
-      face.src = "images/fan/" + month + ".webp?v=6";
+      face.src = "images/fan/" + month + ".webp?v=7";
       slot.appendChild(face);
       wheel.appendChild(slot);
       face.decode().then(function () { slot.classList.add("ready"); }).catch(function () {});
