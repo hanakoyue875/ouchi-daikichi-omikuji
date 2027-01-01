@@ -73,8 +73,17 @@
     window.scrollTo(0, 0);
   }
 
+  function list(ul, items) {
+    ul.textContent = "";
+    items.forEach(function (t) {
+      var li = document.createElement("li");
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+  }
+
   function render(d) {
-    $("resultCard").src = "images/cards/" + months[d.id] + ".webp?v=7";
+    $("resultCard").src = "images/cards/" + months[d.id] + ".webp?v=8";
     $("resultCard").alt = d.title + "の花札";
     $("resultTitle").textContent = "✨ " + d.title;
     $("resultMessage").textContent = d.message;
@@ -92,7 +101,10 @@
       ul.appendChild(li);
     });
     $("resultAction").textContent = d.action;
-    $("resultPoint").textContent = d.point;
+    list($("resultPoint"), d.point);
+    list($("resultCheck"), d.check);
+    $("resultRegretFail").textContent = d.regret.fail;
+    $("resultRegretFix").textContent = d.regret.fix;
     $("resultItem").textContent = d.item;
     $("resultColor").textContent = d.color;
     $("resultSwatch").style.background = d.swatch;
@@ -113,7 +125,7 @@
       var face = new Image();
       face.alt = "";
       face.fetchPriority = "low";
-      face.src = "images/fan/" + month + ".webp?v=7";
+      face.src = "images/fan/" + month + ".webp?v=8";
       slot.appendChild(face);
       wheel.appendChild(slot);
       face.decode().then(function () { slot.classList.add("ready"); }).catch(function () {});
