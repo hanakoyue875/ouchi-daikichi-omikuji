@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>おうち大吉おみくじ2027🎍</title>
-<meta name="description" content="家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
+<title>開運おうちみくじ</title>
+<meta name="description" content="2027年の開運おうちみくじは1日1回。12種類の大吉から、今日の開運アクションと間取りのコツをお届けします。">
 <meta name="theme-color" content="#fff7df">
 <link rel="canonical" href="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -12,43 +12,44 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="おうち大吉おみくじ2027">
-<meta property="og:title" content="おうち大吉おみくじ2027🎍">
-<meta property="og:description" content="家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
+<meta property="og:site_name" content="開運おうちみくじ">
+<meta property="og:title" content="開運おうちみくじ">
+<meta property="og:description" content="2027年の開運おうちみくじは1日1回。12種類の大吉から、今日の開運アクションと間取りのコツをお届けします。">
 <meta property="og:url" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/">
-<meta property="og:image" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/images/og.png">
+<meta property="og:image" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/images/og.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="松や梅を描いた家づくりの花札。おうち大吉おみくじ2027">
+<meta property="og:image:alt" content="松や梅を描いた家づくりの花札。開運おうちみくじ">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="おうち大吉おみくじ2027🎍">
-<meta name="twitter:description" content="家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
-<meta name="twitter:image" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/images/og.png">
-<meta name="twitter:image:alt" content="松や梅を描いた家づくりの花札。おうち大吉おみくじ2027">
+<meta name="twitter:title" content="開運おうちみくじ">
+<meta name="twitter:description" content="2027年の開運おうちみくじは1日1回。12種類の大吉から、今日の開運アクションと間取りのコツをお届けします。">
+<meta name="twitter:image" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/images/og.png?v=5">
+<meta name="twitter:image:alt" content="松や梅を描いた家づくりの花札。開運おうちみくじ">
 
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main class="wrap">
   <div class="decor" aria-hidden="true"><i></i><i></i></div>
   <section id="top" class="screen is-active" aria-labelledby="siteTitle">
-    <h1 id="siteTitle" aria-label="おうち大吉おみくじ2027"><span class="year">2027</span><span>おうち<b>大吉</b></span><span>おみくじ</span></h1>
+    <h1 id="siteTitle" aria-label="開運おうちみくじ"><span class="year">2027</span><span><b>開運</b>おうち</span><span>みくじ</span></h1>
     <div class="fan" aria-hidden="true">
-      <img src="images/fan/08.webp" alt="">
-      <img src="images/fan/02.webp" alt="">
-      <img src="images/fan/03.webp" alt="">
-      <img src="images/fan/10.webp" alt="">
-      <img src="images/fan/01.webp" alt="" fetchpriority="high">
+      <img src="images/fan/08.webp?v=5" alt="">
+      <img src="images/fan/02.webp?v=5" alt="">
+      <img src="images/fan/03.webp?v=5" alt="">
+      <img src="images/fan/10.webp?v=5" alt="">
+      <img src="images/fan/01.webp?v=5" alt="" fetchpriority="high">
     </div>
-    <p class="lead">家づくりにうれしい12種類の大吉から、<br>あなたの運勢と今日から使える<br>間取りのコツをお届けします</p>
+    <p class="lead">1日1回、おうちに福を招く12種類の大吉から<br>今日の開運アクションと<br>間取りのコツをお届けします</p>
     <button type="button" class="btn btn-main" id="drawBtn">おみくじを引く</button>
     <p class="note">※12種類すべて大吉です</p>
   </section>
 
   <section id="result" class="screen" aria-labelledby="resultTitle" tabindex="-1">
     <p class="year">2027</p>
-    <p class="eyebrow">あなたの家づくり運</p>
+    <p class="eyebrow">開運おうちみくじ</p>
+    <p class="daily" id="daily" hidden>今日のおみくじはもう引きました。<br>また明日引いてね🎍</p>
     <div class="stage">
       <div id="wheel" aria-hidden="true"></div>
       <p class="suspense" role="status">どの大吉かな…？</p>
@@ -62,12 +63,17 @@
       </div>
 
       <div class="block">
-        <h3 class="b-title"><span aria-hidden="true">🏡</span>家づくり運</h3>
+        <h3 class="b-title"><span aria-hidden="true">🏡</span>今年のおうち運</h3>
         <ul class="fortune" id="resultFortune"></ul>
       </div>
 
+      <div class="block">
+        <h3 class="b-title"><span aria-hidden="true">🔑</span>開運アクション</h3>
+        <p class="b-text" id="resultAction"></p>
+      </div>
+
       <div class="block block-point">
-        <h3 class="b-title"><span aria-hidden="true">📐</span>ラッキー間取りポイント</h3>
+        <h3 class="b-title"><span aria-hidden="true">📐</span>開運間取りポイント</h3>
         <p class="b-text" id="resultPoint"></p>
       </div>
 
@@ -84,8 +90,7 @@
     </article>
 
     <div class="actions">
-      <button type="button" class="btn btn-main" id="againBtn">もう一回引く</button>
-      <button type="button" class="btn btn-sub" id="shareBtn">シェアする</button>
+      <button type="button" class="btn btn-main" id="shareBtn">シェアする</button>
     </div>
     <p class="toast" id="toast" role="status" aria-live="polite"></p>
     <p class="count" id="count"></p>
@@ -93,11 +98,11 @@
 
   <footer class="footer">
     <p class="footer-main">家づくりで迷ったら、<span class="nowrap">気軽にはなこに相談してね🏠</span></p>
-    <p class="footer-note">おみくじは遊びとしてお楽しみください</p>
+    <p class="footer-note">開運おうちみくじは遊びとしてお楽しみください</p>
   </footer>
 </main>
 
-<script src="data.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

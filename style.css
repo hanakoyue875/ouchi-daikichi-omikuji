@@ -127,7 +127,7 @@ h1 span:last-child {font-size:.86em;letter-spacing:.17em;padding-left:.17em}
 .btn-main::after {content:"";position:absolute;right:28px;top:42%;width:9px;height:9px;border:solid #ffdb96;border-width:2px 2px 0 0;transform:rotate(45deg)}
 .btn:focus-visible {box-shadow:0 0 0 4px #258299}
 .btn:active {transform:translateY(2px)}
-.btn-sub {color:var(--red);background:#fffaf0;box-shadow:none}
+.daily {font-size:13px;color:#78604a;margin-top:8px;line-height:1.6}
 .footer {margin:38px 24px 0;font-size:12px}
 .nowrap {white-space:nowrap}
 .footer-note,.count {color:#78604a;font-size:11px}

@@ -2,7 +2,7 @@
   "use strict";
 
   var DATA = window.OMIKUJI || [];
-  var KEY = "ouchi-daikichi-2027";
+  var KEY = "kaiun-ouchi-2027-v5";
   // data.js の ID → 花札の月（cards/mapping.md）
   var months = { 1:"01", 2:"02", 3:"11", 4:"04", 5:"09", 6:"10",
                  7:"05", 8:"07", 9:"12", 10:"06", 11:"08", 12:"03" };
@@ -12,34 +12,58 @@
   var current = null;
   var busy = false;
 
-  // 履歴（localStorage が使えないときはメモリだけ）
-  var memory = { seen: [], last: null };
+  var tokyo = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" });
+  var memory = { seen: [] };
+  var memoryOnly = false;
+  var midnightTimer;
+
   function loadHistory() {
+    if (memoryOnly) return memory;
     try {
-      var h = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (h && Array.isArray(h.seen)) return h;
+      var h = JSON.parse(localStorage.getItem(KEY));
+      if (h && Array.isArray(h.seen) && DATA.some(function (d) { return d.id === h.last; })) {
+        return h;
+      }
     } catch (e) {}
     return memory;
   }
-  function saveHistory(h) {
-    memory = h;
-    try { localStorage.setItem(KEY, JSON.stringify(h)); } catch (e) {}
+
+  function pick(h, date) {
+    var pool = DATA.filter(function (d) { return !h.seen.includes(d.id); });
+    if (!pool.length) {
+      h.seen = [];
+      pool = DATA.filter(function (d) { return d.id !== h.last; });
+    }
+    var d = pool[Math.floor(Math.random() * pool.length)];
+    memory = { date: date, last: d.id, seen: h.seen.concat(d.id) };
+    try {
+      localStorage.setItem(KEY, JSON.stringify(memory));
+    } catch (e) {
+      memoryOnly = true;
+    }
+    return d;
   }
 
-  // 出ていないものから選ぶ。全部出たら、直前以外からもう一巡
-  function pick() {
+  // 日付変更・タブ復帰・別タブでの抽選時にも、保存済みの札を優先する。
+  function syncDay() {
+    if (busy) return;
+    var now = Date.now();
+    var date = tokyo.format(now);
+    clearTimeout(midnightTimer);
+    midnightTimer = setTimeout(syncDay, Date.parse(date + "T00:00:00+09:00") + 86400000 - now);
     var h = loadHistory();
-    var ids = DATA.map(function (d) { return d.id; });
-    var pool = ids.filter(function (id) { return h.seen.indexOf(id) === -1; });
-    if (pool.length === 0) {
-      h.seen = [];
-      pool = ids.filter(function (id) { return id !== h.last; });
+    var saved = h.date === date && DATA.find(function (d) { return d.id === h.last; });
+    if (saved && saved !== current) {
+      current = saved;
+      screens.result.classList.remove("revealed");
+      $("daily").hidden = false;
+      render(saved);
+      show("result");
+    } else if (!saved && current) {
+      current = null;
+      show("top");
     }
-    var id = pool[Math.floor(Math.random() * pool.length)];
-    h.seen.push(id);
-    h.last = id;
-    saveHistory(h);
-    return DATA.filter(function (d) { return d.id === id; })[0];
+    return { history: h, date: date };
   }
 
   function show(name) {
@@ -50,9 +74,9 @@
   }
 
   function render(d) {
-    $("resultCard").src = "images/cards/" + months[d.id] + ".webp";
+    $("resultCard").src = "images/cards/" + months[d.id] + ".webp?v=5";
     $("resultCard").alt = d.title + "の花札";
-    $("resultTitle").textContent = d.title;
+    $("resultTitle").textContent = "✨ " + d.title;
     $("resultMessage").textContent = d.message;
     var ul = $("resultFortune");
     ul.textContent = "";
@@ -67,6 +91,7 @@
       li.appendChild(text);
       ul.appendChild(li);
     });
+    $("resultAction").textContent = d.action;
     $("resultPoint").textContent = d.point;
     $("resultItem").textContent = d.item;
     $("resultColor").textContent = d.color;
@@ -79,8 +104,7 @@
   }
 
   var wheel = $("wheel");
-  var reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  var buttons = [$("drawBtn"), $("againBtn"), $("shareBtn")];
+  var buttons = [$("drawBtn"), $("shareBtn")];
 
   // トップの表示を優先。裏面は画像の準備ができるまで残す。
   function prepareDeck() {
@@ -93,7 +117,7 @@
       var face = new Image();
       face.alt = "";
       face.fetchPriority = "low";
-      face.src = "images/fan/" + month + ".webp";
+      face.src = "images/fan/" + month + ".webp?v=5";
       slot.appendChild(face);
       wheel.appendChild(slot);
       face.decode().then(function () { slot.classList.add("ready"); }).catch(function () {});
@@ -154,12 +178,15 @@
 
   function draw() {
     if (busy) return;
+    var today = syncDay();
+    if (current) return;
     busy = true;
+    $("daily").hidden = true;
     buttons.forEach(function (button) { button.disabled = true; });
-    var drawn = pick();
+    var drawn = pick(today.history, today.date);
     current = drawn;
     var result = screens.result;
-    var gentle = reduced.matches;
+    var gentle = matchMedia("(prefers-reduced-motion: reduce)").matches;
     prepareDeck();
     var winner = wheel.querySelector('[data-month="' + months[drawn.id] + '"]');
     winner.classList.add("winner");
@@ -193,6 +220,7 @@
       result.classList.add("revealed");
       buttons.forEach(function (button) { button.disabled = false; });
       busy = false;
+      syncDay();
     });
   }
 
@@ -202,8 +230,7 @@
   }
 
   function shareText(d) {
-    var name = d.title.indexOf("大吉") === -1 ? d.title + "大吉" : d.title;
-    return "2027年の家づくりおみくじは『" + name + "』でした🎍 #おうち大吉おみくじ";
+    return "今日の開運おうちみくじは『" + d.title + "』でした🎍 #開運おうちみくじ";
   }
 
   function toast(msg) {
@@ -254,9 +281,10 @@
   }
 
   $("drawBtn").addEventListener("click", draw);
-  $("againBtn").addEventListener("click", draw);
   $("shareBtn").addEventListener("click", share);
 
-  // 確認用（画面には出ない）
-  window.__omikuji = { pick: pick, shareText: shareText, data: DATA, key: KEY };
+  window.addEventListener("pageshow", syncDay);
+  window.addEventListener("storage", syncDay);
+  document.addEventListener("visibilitychange", syncDay);
+  syncDay();
 })();
