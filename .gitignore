@@ -6,3 +6,9 @@ icon.png
 _build/
 screenshots/
 .DS_Store
+
+/cards/
+*.log
+/prompt-*.md
+/images/hero.png
+/images/icon-512.png

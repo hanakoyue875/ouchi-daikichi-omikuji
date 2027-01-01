@@ -3,10 +3,12 @@
 
   var DATA = window.OMIKUJI || [];
   var KEY = "ouchi-daikichi-2027";
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // data.js の ID → 花札の月（cards/mapping.md）
+  var months = { 1:"01", 2:"02", 3:"11", 4:"04", 5:"09", 6:"10",
+                 7:"05", 8:"07", 9:"12", 10:"06", 11:"08", 12:"03" };
 
   var $ = function (id) { return document.getElementById(id); };
-  var screens = { top: $("top"), shaking: $("shaking"), result: $("result") };
+  var screens = { top: $("top"), result: $("result") };
   var current = null;
   var busy = false;
 
@@ -48,7 +50,8 @@
   }
 
   function render(d) {
-    $("resultEmoji").textContent = d.emoji;
+    $("resultCard").src = "images/cards/" + months[d.id] + ".webp";
+    $("resultCard").alt = d.title + "の花札";
     $("resultTitle").textContent = d.title;
     $("resultMessage").textContent = d.message;
     var ul = $("resultFortune");
@@ -78,35 +81,20 @@
   function draw() {
     if (busy) return;
     busy = true;
-    var d = pick();
-    current = d;
-    var box = $("box");
-    var txt = $("shakeText");
-    box.classList.remove("is-shaking", "is-pop");
-    txt.classList.remove("is-pop");
-    txt.textContent = "ガラガラ…";
-    show("shaking");
-
-    var done = function () {
-      render(d);
-      show("result");
-      screens.result.focus({ preventScroll: true });
+    current = pick();
+    render(current);
+    var result = screens.result;
+    result.classList.remove("revealed");
+    show("result");
+    result.focus({ preventScroll: true });
+    var delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550;
+    Promise.all([
+      $("resultCard").decode().catch(function () {}),
+      new Promise(function (resolve) { setTimeout(resolve, delay); })
+    ]).then(function () {
+      result.classList.add("revealed");
       busy = false;
-    };
-
-    if (reduceMotion) {
-      txt.textContent = "ポンッ！";
-      setTimeout(done, 350);
-      return;
-    }
-    box.classList.add("is-shaking");
-    setTimeout(function () {
-      box.classList.remove("is-shaking");
-      box.classList.add("is-pop");
-      txt.textContent = "ポンッ！";
-      txt.classList.add("is-pop");
-    }, 900);
-    setTimeout(done, 1400);
+    });
   }
 
   function siteUrl() {
