@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>おうち大吉おみくじ2027🎍</title>
+<meta name="description" content="2027年は全部大吉！家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
+<meta name="theme-color" content="#dff2fc">
+<link rel="canonical" href="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おうち大吉おみくじ2027">
+<meta property="og:title" content="おうち大吉おみくじ2027🎍">
+<meta property="og:description" content="2027年は全部大吉！家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
+<meta property="og:url" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/">
+<meta property="og:image" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="水色のガラスの家と大吉のおみくじ。おうち大吉おみくじ2027">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="おうち大吉おみくじ2027🎍">
+<meta name="twitter:description" content="2027年は全部大吉！家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
+<meta name="twitter:image" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/images/og.png">
+<meta name="twitter:image:alt" content="水色のガラスの家と大吉のおみくじ。おうち大吉おみくじ2027">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="orb orb1"></span><span class="orb orb2"></span><span class="orb orb3"></span>
+</div>
+
+<main class="wrap">
+
+  <!-- トップ -->
+  <section id="top" class="screen is-active" aria-labelledby="siteTitle">
+    <p class="eyebrow">🎍 2027 謹賀新年 🐑</p>
+    <div class="hero-img">
+      <img src="images/hero.png" width="520" height="520" alt="水色のガラスの家と、大吉のおみくじ">
+    </div>
+    <h1 id="siteTitle" class="title">おうち大吉<br>おみくじ2027<span class="title-emoji">🎍</span></h1>
+    <p class="lead">2027年は全部大吉！<br>家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします</p>
+    <button type="button" class="btn btn-main" id="drawBtn">おみくじを引く</button>
+    <p class="note">ボタンを押すと、おみくじ箱をガラガラ振ります</p>
+  </section>
+
+  <!-- 振っているところ -->
+  <section id="shaking" class="screen" aria-live="polite" aria-label="おみくじを振っています">
+    <div class="box-stage">
+      <div class="box" id="box">
+        <span class="stick" aria-hidden="true"></span>
+        <svg class="box-svg" viewBox="0 0 160 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="gBody" x1="0" x2="1">
+              <stop offset="0" stop-color="#d9f1fd"/>
+              <stop offset=".5" stop-color="#ffffff" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#bfe4f7"/>
+            </linearGradient>
+            <linearGradient id="gSide" x1="0" x2="1">
+              <stop offset="0" stop-color="#a9d9f2"/>
+              <stop offset="1" stop-color="#cfeefc"/>
+            </linearGradient>
+          </defs>
+          <path d="M40 26 L120 26 L140 44 L140 206 L120 214 L40 214 L20 206 L20 44 Z" fill="url(#gBody)" stroke="#9fd2ee" stroke-width="2"/>
+          <path d="M20 44 L40 52 L40 214 L20 206 Z" fill="url(#gSide)" opacity=".8"/>
+          <path d="M140 44 L120 52 L120 214 L140 206 Z" fill="url(#gSide)" opacity=".8"/>
+          <path d="M40 26 L120 26 L140 44 L120 52 L40 52 L20 44 Z" fill="#eefaff" stroke="#9fd2ee" stroke-width="2"/>
+          <ellipse cx="80" cy="39" rx="9" ry="4" fill="#7fb9d8"/>
+          <rect x="62" y="78" width="36" height="112" rx="6" fill="#fffdf6" stroke="#d6b86a" stroke-width="2"/>
+          <text x="80" y="104" text-anchor="middle" font-size="20" fill="#b8913a" font-weight="700">お</text>
+          <text x="80" y="131" text-anchor="middle" font-size="20" fill="#b8913a" font-weight="700">み</text>
+          <text x="80" y="158" text-anchor="middle" font-size="20" fill="#b8913a" font-weight="700">く</text>
+          <text x="80" y="185" text-anchor="middle" font-size="20" fill="#b8913a" font-weight="700">じ</text>
+        </svg>
+      </div>
+    </div>
+    <p class="shake-text" id="shakeText">ガラガラ…</p>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="screen" aria-labelledby="resultName" tabindex="-1">
+    <p class="eyebrow">🎍 あなたの2027年の家づくり運 🐑</p>
+    <article class="card">
+      <div class="card-head">
+        <p class="stamp" aria-hidden="true">大吉</p>
+        <p class="r-emoji" id="resultEmoji" aria-hidden="true"></p>
+        <h2 class="r-name" id="resultName"><span aria-hidden="true">✨</span><span id="resultTitle"></span></h2>
+      </div>
+
+      <div class="block">
+        <h3 class="b-title"><span aria-hidden="true">💬</span>ひとこと</h3>
+        <p class="b-text" id="resultMessage"></p>
+      </div>
+
+      <div class="block">
+        <h3 class="b-title"><span aria-hidden="true">🏡</span>家づくり運</h3>
+        <ul class="fortune" id="resultFortune"></ul>
+      </div>
+
+      <div class="block block-point">
+        <h3 class="b-title"><span aria-hidden="true">📐</span>ラッキー間取りポイント</h3>
+        <p class="b-text" id="resultPoint"></p>
+      </div>
+
+      <div class="lucky">
+        <div class="block lucky-item">
+          <h3 class="b-title"><span aria-hidden="true">🍀</span>ラッキーアイテム</h3>
+          <p class="b-text b-strong" id="resultItem"></p>
+        </div>
+        <div class="block lucky-color">
+          <h3 class="b-title"><span aria-hidden="true">🎨</span>ラッキーカラー</h3>
+          <p class="b-text b-strong color-row"><span class="swatch" id="resultSwatch" aria-hidden="true"></span><span id="resultColor"></span></p>
+        </div>
+      </div>
+    </article>
+
+    <div class="actions">
+      <button type="button" class="btn btn-main" id="againBtn">もう一回引く</button>
+      <button type="button" class="btn btn-sub" id="shareBtn">シェアする</button>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <p class="count" id="count"></p>
+  </section>
+
+  <footer class="footer">
+    <p class="footer-main">家づくりで迷ったら、<span class="nowrap">気軽にはなこに相談してね🏠</span></p>
+    <p class="footer-note">おみくじは遊びとしてお楽しみください</p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

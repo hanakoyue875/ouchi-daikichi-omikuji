@@ -1,0 +1,8 @@
+# 公開しないもの（指示文・作業用・元画像・確認用）
+instructions.txt
+prompt-build.md
+claude-build.log
+icon.png
+_build/
+screenshots/
+.DS_Store
