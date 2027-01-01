@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>おうち大吉おみくじ2027🎍</title>
-<meta name="description" content="2027年は全部大吉！家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
+<meta name="description" content="家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
 <meta name="theme-color" content="#fff7df">
 <link rel="canonical" href="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="おうち大吉おみくじ2027">
 <meta property="og:title" content="おうち大吉おみくじ2027🎍">
-<meta property="og:description" content="2027年は全部大吉！家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
+<meta property="og:description" content="家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
 <meta property="og:url" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/">
 <meta property="og:image" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/images/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,11 +23,11 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="おうち大吉おみくじ2027🎍">
-<meta name="twitter:description" content="2027年は全部大吉！家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
+<meta name="twitter:description" content="家づくりにうれしい12種類の大吉から、あなたの運勢と今日から使える間取りのコツをお届けします">
 <meta name="twitter:image" content="https://hanakoyue875.github.io/ouchi-daikichi-omikuji/images/og.png">
 <meta name="twitter:image:alt" content="松や梅を描いた家づくりの花札。おうち大吉おみくじ2027">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main class="wrap">
@@ -41,18 +41,18 @@
       <img src="images/fan/10.webp" alt="">
       <img src="images/fan/01.webp" alt="" fetchpriority="high">
     </div>
-    <p class="lead"><strong>2027年は全部大吉！</strong>家づくりにうれしい12種類の大吉から、<br>あなたの運勢と今日から使える<br>間取りのコツをお届けします</p>
+    <p class="lead">家づくりにうれしい12種類の大吉から、<br>あなたの運勢と今日から使える<br>間取りのコツをお届けします</p>
     <button type="button" class="btn btn-main" id="drawBtn">おみくじを引く</button>
+    <p class="note">※12種類すべて大吉です</p>
   </section>
 
   <section id="result" class="screen" aria-labelledby="resultTitle" tabindex="-1">
     <p class="year">2027</p>
     <p class="eyebrow">あなたの家づくり運</p>
     <div class="stage">
-      <div class="flip">
-        <div class="back" aria-hidden="true"></div>
-        <img id="resultCard" width="640" height="1024" alt="">
-      </div>
+      <div id="wheel" aria-hidden="true"></div>
+      <p class="suspense" role="status"><span>ガラガラ…</span><span>どの大吉かな…？</span></p>
+      <img id="resultCard" width="640" height="1024" alt="">
     </div>
     <article class="card">
       <h2 id="resultTitle"></h2>
@@ -98,6 +98,6 @@
 </main>
 
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -78,23 +78,83 @@
     $("toast").textContent = "";
   }
 
+  var wheel = $("wheel");
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  var buttons = [$("drawBtn"), $("againBtn"), $("shareBtn")];
+
+  // トップの表示を優先。裏面は画像の準備ができるまで残す。
+  function prepareDeck() {
+    if (wheel.childElementCount) return;
+    Object.values(months).sort().forEach(function (month, i) {
+      var slot = document.createElement("div");
+      slot.className = "slot";
+      slot.dataset.month = month;
+      slot.style.setProperty("--angle", i * 30 + "deg");
+      slot.style.setProperty("--peek", (i * 137 % 610) + "ms");
+      var face = new Image();
+      face.alt = "";
+      face.fetchPriority = "low";
+      face.src = "images/fan/" + month + ".webp";
+      slot.appendChild(face);
+      wheel.appendChild(slot);
+      face.decode().then(function () { slot.classList.add("ready"); }).catch(function () {});
+    });
+  }
+  window.addEventListener("load", function () {
+    if (!reduced.matches) setTimeout(prepareDeck, 100);
+  });
+
   function draw() {
     if (busy) return;
     busy = true;
+    buttons.forEach(function (button) { button.disabled = true; });
     current = pick();
-    render(current);
     var result = screens.result;
+    var simple = reduced.matches;
+    if (!simple) {
+      prepareDeck();
+      var winner = wheel.querySelector('[data-month="' + months[current.id] + '"]');
+      winner.classList.add("winner");
+      winner.firstChild.fetchPriority = "high";
+      wheel.style.setProperty("--stop", (1 - Number(months[current.id])) * 30 + "deg");
+    }
     result.classList.remove("revealed");
+    result.classList.add(simple ? "fading" : "drawing");
     show("result");
+    render(current);
+    var card = $("resultCard");
+    var full = card.src;
+    var decoded = false;
+    card.decode().then(function () { decoded = true; }).catch(function () {});
     result.focus({ preventScroll: true });
-    var delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550;
-    Promise.all([
-      $("resultCard").decode().catch(function () {}),
-      new Promise(function (resolve) { setTimeout(resolve, delay); })
-    ]).then(function () {
+
+    function finish() {
+      clearTimeout(timer);
+      result.removeEventListener("animationend", onEnd);
+      // 通信が遅いときも、めくった札を表示したまま高解像度版に切り替える。
+      if (winner) {
+        winner.classList.remove("winner");
+        winner.firstChild.fetchPriority = "low";
+        if (!decoded && winner.classList.contains("ready")) {
+          card.src = winner.firstChild.src;
+          var large = new Image();
+          large.src = full;
+          large.decode().then(function () {
+            if (current === drawn) card.src = full;
+          }).catch(function () {});
+        }
+      }
+      result.classList.remove("drawing", "fading");
       result.classList.add("revealed");
+      buttons.forEach(function (button) { button.disabled = false; });
       busy = false;
-    });
+    }
+    function onEnd(event) {
+      if (event.animationName === (simple ? "fade" : "turn")) finish();
+    }
+    var drawn = current;
+    result.addEventListener("animationend", onEnd);
+    var timer = setTimeout(finish, simple ? 250 : 3450);
   }
 
   function siteUrl() {

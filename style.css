@@ -20,6 +20,7 @@ body {
   flex-direction:column;
   justify-content:center;
   overflow:hidden;
+  overflow:clip;
   padding:46px 0 65px;
 }
 .wrap::before,.wrap::after {
@@ -67,10 +68,10 @@ body {
 .decor i+i {left:auto;right:9%;top:185px;transform:scaleX(-1) rotate(26deg)}
 .screen {display:none;outline:none}
 .is-active {display:block}
-h1,h2,h3,.year,.eyebrow,.lead strong,.btn {font-family:var(--mincho);font-weight:700}
+h1,h2,h3,.year,.eyebrow,.btn {font-family:var(--mincho);font-weight:700}
 h1 {font-size:clamp(42px,11.8vw,68px);line-height:1.13;letter-spacing:.035em}
 h1 span {display:block}
-h1 b,.lead strong,h2,h3 {color:var(--red)}
+h1 b,h2,h3 {color:var(--red)}
 h1 span:last-child {font-size:.86em;letter-spacing:.17em;padding-left:.17em}
 .year,h1 .year {
   display:flex;
@@ -104,7 +105,6 @@ h1 span:last-child {font-size:.86em;letter-spacing:.17em;padding-left:.17em}
 .fan img:nth-child(3) {transform:rotate(-17deg)}
 .fan img:nth-child(4) {transform:rotate(17deg)}
 .lead {font-size:clamp(14px,3.8vw,17px);letter-spacing:.02em;font-weight:500}
-.lead strong {display:block;font-size:1.35em;letter-spacing:.06em;margin-bottom:5px}
 .btn {
   position:relative;
   display:block;
@@ -131,26 +131,92 @@ h1 span:last-child {font-size:.86em;letter-spacing:.17em;padding-left:.17em}
 .nowrap {white-space:nowrap}
 .footer-note,.count {color:#78604a;font-size:11px}
 .eyebrow {font-size:19px;letter-spacing:.08em}
-.stage {width:min(62vw,300px);margin:25px auto 30px;perspective:1100px}
-.flip {position:relative;transform-style:preserve-3d;transform:rotateY(180deg)}
-.back,#resultCard {backface-visibility:hidden;border-radius:5% / 3%;box-shadow:0 9px 19px #50270840}
-.back {
-  position:absolute;inset:0;
-  transform:rotateY(180deg);
-  border:6px solid #281e1a;
-  outline:2px solid #e4bb6e;outline-offset:-11px;
-  background:url(images/plum.svg) center/26% no-repeat,radial-gradient(circle,#fff1c6 23%,#be8b32 23% 24%,transparent 24%),repeating-linear-gradient(45deg,#a51c0e 0 8px,#b72b14 8px 10px);
+.note {margin-top:13px;color:#78604a;font-size:11px}
+.stage {position:relative;width:min(62vw,300px);margin:25px auto 30px;aspect-ratio:5/8}
+#resultCard,.slot img,.slot::before {
+  display:block;width:100%;height:100%;border-radius:5% / 3%;
+  box-shadow:0 9px 19px #50270840;
 }
-#resultCard {display:block;width:100%;height:auto}
-.revealed .flip {transform:rotateY(0)}
-#result:not(.revealed) :is(.card,.actions,.count) {visibility:hidden}
+#wheel,.suspense,.drawing #resultCard,.drawing ~ .footer,
+.drawing :is(.card,.actions,.count,.toast) {display:none}
+.wrap:has(.drawing) {justify-content:flex-start}
+.drawing #wheel,.slot,.slot::before,.slot::after,.suspense span {
+  display:block;position:absolute;inset:0;
+}
+.drawing .stage {animation:settle .45s 2.25s both}
+@keyframes settle {from {transform:translateY(clamp(0px,50svh - 335px,100px))} to {transform:none}}
+.drawing #wheel {animation:spin 2s linear both}
+@keyframes spin {
+  0% {transform:rotate(-720deg);opacity:0}
+  7% {opacity:1}
+  50% {transform:rotate(-240deg);animation-timing-function:cubic-bezier(.33,.66,.66,1)}
+  100% {transform:rotate(0)}
+}
+.slot {
+  --orbit:rotate(calc(var(--angle) + var(--stop))) translateY(-33%) scale(.21);
+  transform:var(--orbit);
+  animation:depart .32s 2s both;
+}
+.slot::before {
+  content:"";z-index:1;box-sizing:border-box;
+  border:8px solid #281e1a;
+  outline:4px solid #e4bb6e;outline-offset:-17px;
+  background:url(images/plum.svg) center/30% no-repeat,radial-gradient(circle,#fff1c6 21%,#be8b32 21% 23%,transparent 23%),repeating-linear-gradient(45deg,#a51c0e 0 8px,#b72b14 8px 10px);
+}
+.slot img {visibility:hidden}
+.ready img {visibility:visible}
+.slot:not(.ready)::before {opacity:1!important}
+.slot::before {animation:peek .68s var(--peek) 2}
+@keyframes peek {0%,55%,100% {opacity:1} 65%,94% {opacity:0}}
+@keyframes depart {to {opacity:0;transform:rotate(calc(var(--angle) + var(--stop))) translateY(-30%) scale(.14)}}
+.winner {
+  z-index:2;
+  animation:lift .45s 2.25s ease-in-out both,turn .5s 2.7s ease-in-out forwards;
+}
+.winner::after {
+  content:"";border-radius:5% / 3%;z-index:2;
+  box-shadow:0 0 0 9px #ffdf79,0 0 34px 28px #ffb600,0 0 74px 52px #ffda50;
+  animation:glow .66s 1.97s both;
+}
+.winner::before {animation:peek .68s var(--peek) 2,uncover 1ms 2.95s forwards}
+@keyframes glow {0%,100% {opacity:0} 22%,47% {opacity:1}}
+@keyframes lift {from {transform:var(--orbit)} to {transform:translateY(0) scale(1)}}
+@keyframes turn {
+  0% {transform:perspective(1000px) rotateY(0)}
+  50% {transform:perspective(1000px) rotateY(90deg)}
+  50.01% {transform:perspective(1000px) rotateY(-90deg)}
+  100% {transform:perspective(1000px) rotateY(0)}
+}
+@keyframes uncover {to {opacity:0}}
+.drawing .suspense {
+  display:block;position:absolute;top:50%;width:100%;
+  font:bold clamp(14px,4vw,19px)/1.5 var(--mincho);color:var(--red);
+  animation:departText .2s 2s both;
+}
+.suspense::before {
+  content:"";position:absolute;left:44%;width:12%;aspect-ratio:1;bottom:7px;
+  background:url(images/plum.svg) center/contain no-repeat;
+}
+.suspense span:first-child {animation:departText .15s .82s both}
+.suspense span+span {animation:fade .15s .97s both}
+@keyframes departText {to {opacity:0}}
+.fading {animation:fade .18s both}
+@keyframes fade {from {opacity:0}}
 @media (prefers-reduced-motion:no-preference) {
-  #result:not(.revealed) .flip {animation:lift .55s ease-out both}
-  .revealed .flip {transition:transform .68s ease-in-out}
-  .revealed .card {animation:appear .35s .55s both}
-  @keyframes lift {from {transform:translateY(30%) rotate(-14deg) scale(.7) rotateY(180deg);opacity:0}}
-  @keyframes appear {from {opacity:0;transform:translateY(12px)}}
+  .revealed .card {animation:fade .2s both}
+  .revealed .stage::after,.revealed .stage::before {
+    content:"✦";position:absolute;top:12%;left:-10%;color:#dba01c;
+    font:32px/1 serif;text-shadow:0 0 6px #fff,18px -22px #ffce52,-8px 48px #eab438;
+    animation:shine .6s both;
+  }
+  .revealed .stage::after {left:auto;right:-8%;top:68%;animation-delay:.08s}
+  @keyframes shine {
+    from {opacity:0;transform:scale(.3)}
+    35% {opacity:1;transform:scale(1)}
+    to {opacity:0;transform:translateY(-28px) scale(.6)}
+  }
 }
+
 .card {width:min(87%,560px);margin:auto;background:#fffdf4;border:1px solid #d1a85c;outline:1px solid #dfbe7f;outline-offset:-6px;padding:24px clamp(21px,6vw,36px);text-align:left}
 h2 {text-align:center;font-size:clamp(19px,5vw,26px);line-height:1.5}
 .block {border-top:1px dashed #d6b57d;margin-top:18px;padding-top:15px}
