@@ -89,7 +89,6 @@
       var slot = document.createElement("div");
       slot.className = "slot";
       slot.dataset.month = month;
-      slot.style.setProperty("--angle", i * 30 + "deg");
       slot.style.setProperty("--peek", (i * 137 % 610) + "ms");
       var face = new Image();
       face.alt = "";
@@ -101,60 +100,100 @@
     });
   }
   window.addEventListener("load", function () {
-    if (!reduced.matches) setTimeout(prepareDeck, 100);
+    setTimeout(prepareDeck, 100);
   });
+
+  function orbit(angle, lift, width) {
+    var size = 0.21 + 0.79 * lift;
+    return "rotate(" + angle + "deg) translateY(" + (-33 * (1 - lift)) +
+      "%) scale(" + size * width + "," + size + ")";
+  }
+
+  function animateDraw(winner, gentle, finish) {
+    var result = screens.result;
+    var duration = gentle ? 3200 : 2000;
+    var turns = gentle ? 360 : 720;
+    var elapsed = 0;
+    var last;
+    // 当たり札を真上に配置し、輪全体を整数回転させる。
+    Array.from(wheel.children).forEach(function (slot) {
+      slot.style.transform = orbit((slot.dataset.month - winner.dataset.month) * 30, 0, 1);
+    });
+    wheel.style.transform = "rotate(0deg)";
+
+    function frame(now) {
+      // 描画待ちやアプリ復帰時に、演出が一気に終わらないようにする。
+      if (last !== undefined) elapsed += Math.min(now - last, 80);
+      last = now;
+      if (elapsed < duration) {
+        var t = elapsed / duration;
+        // 前半は等速、後半は速度を連続的にゼロまで落とす。
+        var progress = t < 0.5 ? 4 * t / 3 : 1 - 4 * (1 - t) * (1 - t) / 3;
+        wheel.style.transform = "rotate(" + (turns * progress) + "deg)";
+      } else {
+        var stopped = elapsed - duration;
+        if (!result.classList.contains("stopped")) {
+          wheel.style.transform = "rotate(0deg)";
+          result.classList.add("stopped");
+        }
+        if (stopped >= 250) {
+          winner.classList.add("lifting");
+          var lift = Math.min(1, (stopped - 250) / 550);
+          var flip = Math.max(0, (stopped - 800) / 500);
+          if (flip >= 1) return finish();
+          // 通常は幅が最小になる瞬間に表裏を交換。軽減時はフェードで開く。
+          if (flip >= (gentle ? 0.01 : 0.5)) winner.classList.add("open");
+          var width = gentle ? 1 : Math.abs(Math.cos(Math.PI * flip));
+          winner.style.transform = orbit(0, lift * lift * (3 - 2 * lift), width);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
 
   function draw() {
     if (busy) return;
     busy = true;
     buttons.forEach(function (button) { button.disabled = true; });
-    current = pick();
+    var drawn = pick();
+    current = drawn;
     var result = screens.result;
-    var simple = reduced.matches;
-    if (!simple) {
-      prepareDeck();
-      var winner = wheel.querySelector('[data-month="' + months[current.id] + '"]');
-      winner.classList.add("winner");
-      winner.firstChild.fetchPriority = "high";
-      wheel.style.setProperty("--stop", (1 - Number(months[current.id])) * 30 + "deg");
-    }
+    var gentle = reduced.matches;
+    prepareDeck();
+    var winner = wheel.querySelector('[data-month="' + months[drawn.id] + '"]');
+    winner.classList.add("winner");
+    winner.firstChild.fetchPriority = "high";
     result.classList.remove("revealed");
-    result.classList.add(simple ? "fading" : "drawing");
+    result.classList.toggle("gentle", gentle);
+    result.classList.add("drawing");
+    result.parentNode.classList.add("drawing-wheel");
     show("result");
-    render(current);
+    render(drawn);
     var card = $("resultCard");
     var full = card.src;
     var decoded = false;
     card.decode().then(function () { decoded = true; }).catch(function () {});
     result.focus({ preventScroll: true });
 
-    function finish() {
-      clearTimeout(timer);
-      result.removeEventListener("animationend", onEnd);
+    animateDraw(winner, gentle, function () {
       // 通信が遅いときも、めくった札を表示したまま高解像度版に切り替える。
-      if (winner) {
-        winner.classList.remove("winner");
-        winner.firstChild.fetchPriority = "low";
-        if (!decoded && winner.classList.contains("ready")) {
-          card.src = winner.firstChild.src;
-          var large = new Image();
-          large.src = full;
-          large.decode().then(function () {
-            if (current === drawn) card.src = full;
-          }).catch(function () {});
-        }
+      winner.classList.remove("winner", "lifting", "open");
+      winner.firstChild.fetchPriority = "low";
+      if (!decoded && winner.classList.contains("ready")) {
+        card.src = winner.firstChild.src;
+        var large = new Image();
+        large.src = full;
+        large.decode().then(function () {
+          if (current === drawn) card.src = full;
+        }).catch(function () {});
       }
-      result.classList.remove("drawing", "fading");
+      result.parentNode.classList.remove("drawing-wheel");
+      result.classList.remove("drawing", "stopped", "gentle");
       result.classList.add("revealed");
       buttons.forEach(function (button) { button.disabled = false; });
       busy = false;
-    }
-    function onEnd(event) {
-      if (event.animationName === (simple ? "fade" : "turn")) finish();
-    }
-    var drawn = current;
-    result.addEventListener("animationend", onEnd);
-    var timer = setTimeout(finish, simple ? 250 : 3450);
+    });
   }
 
   function siteUrl() {

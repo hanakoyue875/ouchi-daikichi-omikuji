@@ -15,6 +15,7 @@ body {
 .wrap {
   isolation:isolate;
   position:relative;
+  min-height:100vh;
   min-height:100svh;
   display:flex;
   flex-direction:column;
@@ -139,24 +140,13 @@ h1 span:last-child {font-size:.86em;letter-spacing:.17em;padding-left:.17em}
 }
 #wheel,.suspense,.drawing #resultCard,.drawing ~ .footer,
 .drawing :is(.card,.actions,.count,.toast) {display:none}
-.wrap:has(.drawing) {justify-content:flex-start}
-.drawing #wheel,.slot,.slot::before,.slot::after,.suspense span {
+.wrap.drawing-wheel {justify-content:flex-start}
+.drawing #wheel,.slot,.slot::before,.slot::after {
   display:block;position:absolute;inset:0;
 }
-.drawing .stage {animation:settle .45s 2.25s both}
-@keyframes settle {from {transform:translateY(clamp(0px,50svh - 335px,100px))} to {transform:none}}
-.drawing #wheel {animation:spin 2s linear both}
-@keyframes spin {
-  0% {transform:rotate(-720deg);opacity:0}
-  7% {opacity:1}
-  50% {transform:rotate(-240deg);animation-timing-function:cubic-bezier(.33,.66,.66,1)}
-  100% {transform:rotate(0)}
-}
-.slot {
-  --orbit:rotate(calc(var(--angle) + var(--stop))) translateY(-33%) scale(.21);
-  transform:var(--orbit);
-  animation:depart .32s 2s both;
-}
+.drawing #wheel {will-change:transform}
+.drawing .stage {transform:translateY(clamp(0px,50vh - 335px,100px))}
+.drawing.stopped .stage {transform:none;transition:transform .55s ease-in-out .25s}
 .slot::before {
   content:"";z-index:1;box-sizing:border-box;
   border:8px solid #281e1a;
@@ -166,44 +156,30 @@ h1 span:last-child {font-size:.86em;letter-spacing:.17em;padding-left:.17em}
 .slot img {visibility:hidden}
 .ready img {visibility:visible}
 .slot:not(.ready)::before {opacity:1!important}
-.slot::before {animation:peek .68s var(--peek) 2}
-@keyframes peek {0%,55%,100% {opacity:1} 65%,94% {opacity:0}}
-@keyframes depart {to {opacity:0;transform:rotate(calc(var(--angle) + var(--stop))) translateY(-30%) scale(.14)}}
-.winner {
-  z-index:2;
-  animation:lift .45s 2.25s ease-in-out both,turn .5s 2.7s ease-in-out forwards;
-}
+.stopped .slot:not(.winner),.stopped .suspense {opacity:0;transition:opacity .3s}
+.winner {z-index:2}
 .winner::after {
-  content:"";border-radius:5% / 3%;z-index:2;
+  content:"";border-radius:5% / 3%;z-index:2;opacity:0;
   box-shadow:0 0 0 9px #ffdf79,0 0 34px 28px #ffb600,0 0 74px 52px #ffda50;
-  animation:glow .66s 1.97s both;
+  transition:opacity .18s;
 }
-.winner::before {animation:peek .68s var(--peek) 2,uncover 1ms 2.95s forwards}
-@keyframes glow {0%,100% {opacity:0} 22%,47% {opacity:1}}
-@keyframes lift {from {transform:var(--orbit)} to {transform:translateY(0) scale(1)}}
-@keyframes turn {
-  0% {transform:perspective(1000px) rotateY(0)}
-  50% {transform:perspective(1000px) rotateY(90deg)}
-  50.01% {transform:perspective(1000px) rotateY(-90deg)}
-  100% {transform:perspective(1000px) rotateY(0)}
-}
-@keyframes uncover {to {opacity:0}}
+.stopped .winner::after {opacity:1}
+.stopped .winner.lifting::after,.winner.open::before {opacity:0}
 .drawing .suspense {
   display:block;position:absolute;top:50%;width:100%;
   font:bold clamp(14px,4vw,19px)/1.5 var(--mincho);color:var(--red);
-  animation:departText .2s 2s both;
 }
 .suspense::before {
-  content:"";position:absolute;left:44%;width:12%;aspect-ratio:1;bottom:7px;
+  content:"";position:absolute;left:44%;width:12%;aspect-ratio:1;bottom:100%;
   background:url(images/plum.svg) center/contain no-repeat;
 }
-.suspense span:first-child {animation:departText .15s .82s both}
-.suspense span+span {animation:fade .15s .97s both}
-@keyframes departText {to {opacity:0}}
-.fading {animation:fade .18s both}
+.gentle .winner::before {transition:opacity .4s}
+.gentle.stopped .winner:not(.lifting)::after {opacity:.5}
 @keyframes fade {from {opacity:0}}
+.revealed .card {animation:fade .25s both}
 @media (prefers-reduced-motion:no-preference) {
-  .revealed .card {animation:fade .2s both}
+  .drawing:not(.stopped) .slot::before {animation:peek .68s 2;animation-delay:var(--peek)}
+  @keyframes peek {0%,55%,100% {opacity:1} 65%,94% {opacity:0}}
   .revealed .stage::after,.revealed .stage::before {
     content:"✦";position:absolute;top:12%;left:-10%;color:#dba01c;
     font:32px/1 serif;text-shadow:0 0 6px #fff,18px -22px #ffce52,-8px 48px #eab438;
